@@ -1,0 +1,9 @@
+{
+  "name": "multiplayer-bingo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time multiplayer 5x5 Bingo game",
+  "main": "server.js",
+  "scripts": {"start": "node server.js"},
+  "dependencies": {"ws": "^8.18.0"}
+}
