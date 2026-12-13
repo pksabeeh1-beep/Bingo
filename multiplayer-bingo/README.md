@@ -1,26 +1,33 @@
-# Multiplayer Bingo (Turn-Based)
+# Multiplayer Bingo
 
-A real-time browser Bingo game for 2–5 players using Node.js, Express-free HTTP, and WebSockets.
+A real-time 5x5 Bingo game built with HTML, CSS, JavaScript, Node.js and WebSocket (`ws`). Supports up to five total participants per room, including AI bots.
 
 ## Features
-- One room supports up to 5 players.
-- Each player manually enters a unique arrangement of numbers 1–25 in a 5×5 board.
-- Every board must contain each number from 1 to 25 exactly once.
-- Players take turns in join order. The active player clicks an unmarked number on their own board.
-- That number is marked on every player's board.
-- Turns rotate automatically: Player 1 → Player 2 → ... → Player 5 → Player 1.
-- BINGO is earned by completing five distinct rows, columns, or diagonals. The first player to complete five wins.
+- Online rooms with room codes (maximum five human players and bots combined).
+- Solo play against 1–4 bots.
+- Online rooms can add bots before the game starts.
+- Manual board entry or a random shuffled 1–25 board; random boards remain editable.
+- Duplicate/range validation for all boards.
+- Turn-based number selection: the active player chooses a number from their own board and it is marked on every board.
+- Easy, Medium and Hard bots. Medium/Hard bots prioritize numbers that complete or advance their own lines.
+- Mobile vibration on the local player's turn where the browser/device supports the Vibration API.
+- Winner confetti and a short generated sound effect.
+- Host can restart a finished game; boards are retained and human players must ready up again.
 
-## Run on Windows
-1. Install the current Node.js LTS release from https://nodejs.org/en/download
-2. Open PowerShell in this folder.
-3. Run `npm install`
-4. Run `npm start`
-5. Open http://localhost:3000 in your browser.
+## Run locally
+```bash
+npm install
+npm start
+```
+Open http://localhost:3000.
 
-To play on multiple devices connected to the same Wi-Fi, open the server computer's LAN IPv4 address on each device (for example, `http://192.168.1.10:3000`) and allow Node.js through Windows Firewall when prompted.
+## Deploy
+Use a Node.js Web Service host that supports long-lived WebSocket connections. Build command: `npm install`; start command: `npm start`.
 
-## Notes
-- The first player is the room host and starts the game after everyone is ready.
-- If a player disconnects during a game, their turn is skipped. Rejoining an in-progress room is not supported in this version.
-- Room state is held in server memory and resets when the server stops.
+
+## UI update v1.2
+- Colorful centered Bingo landing page.
+- Separate Play with Friends and Play with Bots flows.
+- Friends flow exposes Create Room / Join with Room Code.
+- Bots flow exposes bot count and difficulty before starting.
+- Existing Node.js, WebSocket game logic and Render commands remain unchanged.
