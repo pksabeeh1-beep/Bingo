@@ -69,6 +69,8 @@ function nextTurn(room, fromId) {
   room.currentTurnPlayerId = null;
 }
 function evaluateNumber(room, number) {
+  // Capture the player who selected this number before advancing the turn.
+  const activePlayerId = room.currentTurnPlayerId;
   room.called.push(number);
   for (const p of room.players.values()) {
     if (!p.board) continue;
@@ -76,9 +78,18 @@ function evaluateNumber(room, number) {
     const used = new Set(p.bingoLines);
     for (const lineId of completed) if (!used.has(lineId)) { p.bingoLines.push(lineId); used.add(lineId); }
   }
-  const winner = [...room.players.values()].find(p => p.bingoLines.length >= 5);
-  if (winner) { room.winner = { id: winner.id, name: winner.name }; room.status = 'finished'; room.currentTurnPlayerId = null; clearTimeout(room.botTimer); room.botTimer = null; }
-  else { const previous = room.currentTurnPlayerId; nextTurn(room, previous); room.turnNumber += 1; }
+  // Only the player whose turn it is can win from this selection.
+  const activePlayer = room.players.get(activePlayerId);
+  if (activePlayer && activePlayer.bingoLines.length >= 5) {
+    room.winner = { id: activePlayer.id, name: activePlayer.name };
+    room.status = 'finished';
+    room.currentTurnPlayerId = null;
+    clearTimeout(room.botTimer);
+    room.botTimer = null;
+  } else {
+    nextTurn(room, activePlayerId);
+    room.turnNumber += 1;
+  }
   broadcast(room);
   if (room.status === 'playing') scheduleBotTurn(room);
 }
